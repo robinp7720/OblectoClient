@@ -6,6 +6,10 @@ export default class LibrariesClient {
         this.oblectoSession = oblectoSession;
     }
 
+    async statistics() {
+        return (await this.oblectoSession.axios.get('/api/v1/libraries/statistics', { timeout: 15000 })).data;
+    }
+
     async listLibraries() {
         let response = await this.oblectoSession.axios.get('/api/v1/libraries');
 
