@@ -56,7 +56,7 @@ export default class EpisodeLibraryClient {
     }
 
     async search(name) {
-        let response = await this.oblectoSession.axios.get(`/episodes/search/${name}`);
+        let response = await this.oblectoSession.axios.get(`/episodes/search/${encodeURIComponent(name)}`);
 
         return response.data;
     }

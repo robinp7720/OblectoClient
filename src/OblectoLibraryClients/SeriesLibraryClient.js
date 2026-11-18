@@ -135,7 +135,7 @@ export default class SeriesLibraryClient {
     }
 
     async search(name) {
-        let response = await this.oblectoSession.axios.get(`/shows/search/${name}`);
+        let response = await this.oblectoSession.axios.get(`/shows/search/${encodeURIComponent(name)}`);
 
         return response.data;
     }

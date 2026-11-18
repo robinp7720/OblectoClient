@@ -98,7 +98,7 @@ export default class MovieLibraryClient {
      * @returns {Promise<Array>}
      */
     async search(name) {
-        let response = await this.oblectoSession.axios.get(`/movies/search/${name}`);
+        let response = await this.oblectoSession.axios.get(`/movies/search/${encodeURIComponent(name)}`);
 
         return response.data;
     }
