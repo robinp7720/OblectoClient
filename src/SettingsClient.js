@@ -6,6 +6,14 @@ export default class SettingsClient {
         this.oblectoSession = oblectoSession;
     }
 
+    async testSeedbox({ storageDriver, storageDriverOptions }) {
+        const response = await this.oblectoSession.axios.post('/api/v1/settings/seedboxes/test', {
+            storageDriver, storageDriverOptions
+        }, { timeout: 60000 });
+        if (response.data?.success !== true) throw new Error('The server did not confirm the seedbox login.');
+        return response.data;
+    }
+
     async testProvider(provider) {
         return (await this.oblectoSession.axios.post(`/api/v1/settings/providers/${encodeURIComponent(provider)}/test`)).data;
     }
