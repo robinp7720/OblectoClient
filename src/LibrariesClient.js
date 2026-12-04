@@ -10,6 +10,14 @@ export default class LibrariesClient {
         return (await this.oblectoSession.axios.get('/api/v1/libraries/statistics', { timeout: 15000 })).data;
     }
 
+    async storageOverview() {
+        return (await this.oblectoSession.axios.get('/api/v1/libraries/storage')).data;
+    }
+
+    async storageTitles(kind, params) {
+        return (await this.oblectoSession.axios.get(`/api/v1/libraries/storage/${kind}`, { params })).data;
+    }
+
     async listLibraries() {
         let response = await this.oblectoSession.axios.get('/api/v1/libraries');
 
