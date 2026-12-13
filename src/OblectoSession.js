@@ -1,3 +1,4 @@
+import ArtworkClient from './ArtworkClient';
 import StatisticsClient from './StatisticsClient';
 import FederationClient from './FederationClient';
 import axios from 'axios';
@@ -23,6 +24,7 @@ export default class OblectoSession {
             timeout: 1000
         });
 
+        this.artwork = new ArtworkClient(this);
         this.movieLibrary = new MovieLibraryClient(this);
         this.seriesLibrary = new SeriesLibraryClient(this);
         this.episodeLibrary = new EpisodeLibraryClient(this);
